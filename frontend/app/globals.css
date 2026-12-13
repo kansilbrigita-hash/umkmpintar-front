@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f6f8f7;
+  --foreground: #172b28;
+  --brand: #0f766e;
+  --brand-deep: #104b46;
+  --accent: #c8794c;
+  --accent-deep: #a95836;
+  --accent-soft: #fdf0e8;
+  --accent-ink: #82472e;
+  --muted: #71817e;
+  --line: #e5ece9;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --font-sans: var(--font-poppins);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 14.5px; }
+
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), sans-serif;
+  font-feature-settings: "ss01" on;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+button.btn-primary,
+button[class~="bg-blue-600"],
+button[class~="bg-blue-700"],
+button[class~="bg-blue-500"],
+button[class~="bg-teal-600"],
+button[class~="bg-teal-700"],
+button[class~="bg-teal-800"],
+button[class~="bg-teal-900"],
+button[class~="bg-emerald-600"],
+button[class~="bg-emerald-700"],
+button[class~="bg-green-600"],
+button[class~="bg-green-700"] {
+  min-height: 2.5rem;
+  border-radius: .75rem;
+  background-color: var(--brand-deep);
+  color: white;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(16 75 70 / .12);
+}
+
+button.btn-danger,
+button[class~="bg-red-600"],
+button[class~="bg-red-700"],
+button[class~="bg-rose-600"],
+button[class~="bg-rose-700"] {
+  min-height: 2.5rem;
+  border-radius: .75rem;
+  font-weight: 600;
+}
+
+button.btn-primary:hover,
+button[class~="bg-blue-600"]:hover,
+button[class~="bg-blue-700"]:hover,
+button[class~="bg-blue-500"]:hover,
+button[class~="bg-teal-600"]:hover,
+button[class~="bg-teal-700"]:hover,
+button[class~="bg-teal-800"]:hover,
+button[class~="bg-teal-900"]:hover,
+button[class~="bg-emerald-600"]:hover,
+button[class~="bg-emerald-700"]:hover,
+button[class~="bg-green-600"]:hover,
+button[class~="bg-green-700"]:hover {
+  background-color: var(--brand);
+}
+
+button.btn-secondary {
+  min-height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: white;
+  color: var(--brand-deep);
+  font-weight: 600;
+}
+
+button.btn-secondary:hover {
+  background: var(--accent-soft);
+  border-color: rgb(200 121 76 / .3);
+}
+
+button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+::selection { background: #b9e7d9; color: #104b46; }
+
+/* Subtle canvas treatment shared by every authenticated screen. */
+.dashboard-canvas {
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(186, 230, 216, .22), transparent 32rem),
+    radial-gradient(ellipse at 8% 100%, rgba(200, 121, 76, .07), transparent 26rem),
+    #f6f8f7;
+}
+
+/* Apply the admin dashboard title banner to every page heading structure. */
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]),
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) {
+  margin-bottom: 1.5rem;
+  padding: 1.35rem 1.6rem;
+  border: 1px solid rgb(255 255 255 / .18);
+  border-radius: 1.5rem;
+  background: linear-gradient(112deg, #143f3b 0%, #148174 100%);
+  color: white;
+  box-shadow: 0 12px 30px rgb(16 75 70 / .12);
+}
+
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) h1,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) h1 {
+  margin: 0;
+  color: white;
+  font-size: 1.55rem;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > p,
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > div > p,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > p,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > div > p {
+  margin-top: .4rem;
+  color: rgb(255 255 255 / .74);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > a,
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > div > a,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > a,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > div > a {
+  color: rgb(255 255 255 / .86);
+}
+
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > a:hover,
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > div > a:hover,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > a:hover,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > div > a:hover {
+  color: white;
+}
+
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > button,
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > div > button,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > button,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > div > button {
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: .75rem;
+  background: rgb(255 255 255 / .12);
+  color: white;
+  box-shadow: none;
+  backdrop-filter: blur(8px);
+}
+
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > button:hover,
+.dashboard-canvas main > div:has(> h1):not([class*="bg-gradient-to-r"]) > div > button:hover,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > button:hover,
+.dashboard-canvas main :is(div, section):has(> div > h1):not([class*="bg-gradient-to-r"]) > div > button:hover {
+  background: rgb(255 255 255 / .2);
+}
+
+/* Apply the shared card surfaces to authenticated pages, auth pages, and other app screens. */
+main :is(div, section, article, a)[class~="rounded-2xl"][class~="bg-white"][class~="border"],
+main :is(div, section, article, a)[class~="rounded-xl"][class~="bg-white"][class~="border"],
+main :is(div, section, article)[class~="rounded-2xl"][class~="bg-white"][class~="shadow-sm"][class~="p-4"],
+main :is(div, section, article)[class~="rounded-2xl"][class~="bg-white"][class~="shadow-sm"][class~="p-5"],
+main :is(div, section, article)[class~="rounded-2xl"][class~="bg-white"][class~="shadow-sm"][class~="p-6"],
+main :is(div, section, article)[class~="rounded-2xl"][class~="bg-white"][class~="shadow-sm"][class~="p-8"],
+main :is(div, section, article)[class~="rounded-xl"][class~="bg-white"][class~="shadow-sm"][class~="p-4"],
+main :is(div, section, article)[class~="rounded-xl"][class~="bg-white"][class~="shadow-sm"][class~="p-5"],
+main :is(div, section, article)[class~="rounded-xl"][class~="bg-white"][class~="shadow-sm"][class~="p-6"],
+main :is(div, section, article)[class~="rounded-xl"][class~="bg-white"][class~="shadow-sm"][class~="p-8"],
+main div[class*="bg-gradient-to-br from-white"] {
+  border-color: var(--line);
+  border-radius: 1.25rem;
+  box-shadow: 0 1px 2px rgb(16 43 40 / .035), 0 10px 28px rgb(16 43 40 / .045);
+}
+
+main a[class~="rounded-2xl"][class~="bg-white"][class~="border"] {
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+main a[class~="rounded-2xl"][class~="bg-white"][class~="border"]:hover {
+  border-color: rgb(15 118 110 / .22);
+  box-shadow: 0 8px 24px rgb(16 75 70 / .08);
+}
+
+main :is(section, div)[class*="rounded-[26px]"][class*="bg-white/95"] {
+  border-color: var(--line);
+  border-radius: 1.5rem;
+  box-shadow: 0 1px 2px rgb(16 43 40 / .035), 0 16px 42px rgb(16 43 40 / .07);
+}
+
+form.mentoring-form-surface :is(h2, p, label) {
+  color: #111827;
+}
+
+main svg.lucide {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button, input, select, textarea { transition-duration: 180ms; }
+}
